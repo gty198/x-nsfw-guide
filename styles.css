@@ -967,10 +967,6 @@ body.privacy-blur .media-frame.no-blur video {
   transform: none;
 }
 
-body.privacy-blur .media-frame.no-blur .reveal-overlay {
-  display: none;
-}
-
 .reveal-overlay {
   display: none;
   position: absolute;
@@ -991,6 +987,10 @@ body.privacy-blur .media-frame.no-blur .reveal-overlay {
 
 body.privacy-blur .media-frame:not(.is-revealed) .reveal-overlay {
   display: flex;
+}
+
+body.privacy-blur .media-frame.no-blur:not(.is-revealed) .reveal-overlay {
+  display: none;
 }
 
 .reveal-overlay span {
