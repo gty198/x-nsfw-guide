@@ -54,21 +54,18 @@
     }
   };
 
+  // Default ON on every load; clicking still toggles live for the current view
   try {
-    applyBlur(localStorage.getItem(BLUR_KEY) !== "0");
+    localStorage.removeItem(BLUR_KEY);
   } catch {
-    applyBlur(true);
+    // ignore storage errors
   }
+  applyBlur(true);
 
   if (blurToggle) {
     blurToggle.addEventListener("click", () => {
       const next = !document.body.classList.contains("privacy-blur");
       applyBlur(next);
-      try {
-        localStorage.setItem(BLUR_KEY, next ? "1" : "0");
-      } catch {
-        // ignore storage errors
-      }
     });
   }
 
