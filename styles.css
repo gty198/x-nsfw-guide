@@ -209,17 +209,23 @@ input {
 
 .blur-fab {
   position: fixed;
-  inset-inline-end: 24px;
-  inset-block-end: 24px;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 55;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  padding: 14px 10px;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
 }
 
 .blur-fab:hover {
-  transform: translateY(-2px);
+  transform: translateY(calc(-50% - 2px));
 }
 
 .blur-fab:active {
-  transform: scale(0.97);
+  transform: translateY(-50%) scale(0.97);
 }
 
 /* ---------- Container & Sections ---------- */
@@ -1235,8 +1241,12 @@ dialog.lightbox::backdrop {
 
 @media (max-width: 720px) {
   .blur-fab {
-    inset-block-end: calc(16px + env(safe-area-inset-bottom, 0px));
-    inset-inline-end: 14px;
+    top: auto;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    right: 14px;
+    transform: none;
+    writing-mode: horizontal-tb;
+    letter-spacing: normal;
     padding: 8px 13px;
     font-size: 12.5px;
   }
