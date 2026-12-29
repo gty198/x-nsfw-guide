@@ -863,7 +863,9 @@ tbody tr[data-case-row] {
 
 .media-frame.ratio-auto {
   aspect-ratio: auto;
+  block-size: auto;
   max-block-size: 460px;
+  background: #1f1d1a;
 }
 
 .media-frame.ratio-video {
@@ -891,10 +893,18 @@ tbody tr[data-case-row] {
   transition: transform 0.25s ease, filter 0.25s ease;
 }
 
+.media-frame.ratio-auto .media-img-btn {
+  inline-size: 100%;
+  block-size: auto;
+}
+
 .media-frame.ratio-auto .media-img-btn img {
-  object-fit: contain;
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: auto;
   max-block-size: 460px;
-  background: #1f1d1a;
+  object-fit: contain;
+  background: transparent;
 }
 
 .media-img-btn:hover img {
@@ -949,6 +959,16 @@ body.privacy-blur .media-frame:not(.is-revealed) img,
 body.privacy-blur .media-frame:not(.is-revealed) video {
   filter: blur(22px) saturate(0.7);
   transform: scale(1.08);
+}
+
+body.privacy-blur .media-frame.no-blur img,
+body.privacy-blur .media-frame.no-blur video {
+  filter: none;
+  transform: none;
+}
+
+body.privacy-blur .media-frame.no-blur .reveal-overlay {
+  display: none;
 }
 
 .reveal-overlay {
