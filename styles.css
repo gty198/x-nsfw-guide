@@ -177,26 +177,50 @@ input {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
-  background: var(--surface);
-  font-size: 12.5px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink);
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  box-shadow: 0 8px 24px rgba(26, 24, 21, 0.14);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .blur-toggle:hover {
-  background: var(--surface-subtle);
+  background: var(--surface);
+  box-shadow: 0 10px 28px rgba(26, 24, 21, 0.18);
 }
 
 .blur-toggle[aria-pressed="true"] {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: rgba(26, 24, 21, 0.92);
+  border-color: rgba(26, 24, 21, 0.92);
   color: #fff;
+}
+
+.blur-toggle[aria-pressed="true"]:hover {
+  background: var(--accent-hover);
+}
+
+.blur-fab {
+  position: fixed;
+  inset-inline-end: 20px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  z-index: 55;
+}
+
+.blur-fab:hover {
+  transform: translateY(calc(-50% - 2px));
+}
+
+.blur-fab:active {
+  transform: translateY(-50%) scale(0.97);
 }
 
 /* ---------- Container & Sections ---------- */
@@ -1210,11 +1234,28 @@ dialog.lightbox::backdrop {
   }
 }
 
+@media (max-width: 720px) {
+  .blur-fab {
+    inset-block-start: auto;
+    inset-block-end: calc(16px + env(safe-area-inset-bottom, 0px));
+    inset-inline-end: 14px;
+    transform: none;
+    padding: 8px 13px;
+    font-size: 12.5px;
+  }
+
+  .blur-fab:hover,
+  .blur-fab:active {
+    transform: scale(0.97);
+  }
+}
+
 @media print {
   .topbar,
   .progress-bar,
   .toolbar,
-  .reveal-overlay {
+  .reveal-overlay,
+  .blur-fab {
     display: none !important;
   }
   body.privacy-blur img,
