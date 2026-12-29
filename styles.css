@@ -37,6 +37,7 @@
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
 
   --max-w: 1120px;
+  --gutter-right: 170px;
 }
 
 *,
@@ -114,7 +115,7 @@ input {
 .topbar-inner {
   max-inline-size: var(--max-w);
   margin-inline: auto;
-  padding: 10px 20px;
+  padding: 10px var(--gutter-right) 10px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -209,14 +210,13 @@ input {
 
 .blur-fab {
   position: fixed;
-  right: 14px;
+  right: max(14px, calc(50% - 546px));
   top: 50%;
   transform: translateY(-50%);
   z-index: 55;
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  padding: 14px 10px;
-  letter-spacing: 0.08em;
+  inline-size: 144px;
+  justify-content: center;
+  padding: 8px 12px;
   line-height: 1.2;
 }
 
@@ -232,7 +232,7 @@ input {
 .page {
   max-inline-size: var(--max-w);
   margin-inline: auto;
-  padding: 36px 20px 80px;
+  padding: 36px var(--gutter-right) 80px 20px;
 }
 
 .section {
@@ -1240,13 +1240,16 @@ dialog.lightbox::backdrop {
 }
 
 @media (max-width: 720px) {
+  :root {
+    --gutter-right: 14px;
+  }
+
   .blur-fab {
     top: auto;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     right: 14px;
     transform: none;
-    writing-mode: horizontal-tb;
-    letter-spacing: normal;
+    inline-size: auto;
     padding: 8px 13px;
     font-size: 12.5px;
   }
